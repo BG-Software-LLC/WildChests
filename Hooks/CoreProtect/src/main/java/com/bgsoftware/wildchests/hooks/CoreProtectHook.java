@@ -42,7 +42,7 @@ public final class CoreProtectHook {
 
         if (coreProtectAPI.APIVersion() == 5) {
             coreProtectAPI.logRemoval(offlinePlayer.getName(), location, Material.CHEST, (byte) 0);
-        } else if (coreProtectAPI.APIVersion() <= 12) {
+        } else if (coreProtectAPI.APIVersion() <= 13) {
             coreProtectAPI.logRemoval(offlinePlayer.getName(), location, Material.CHEST,
                     Material.CHEST.createBlockData());
         } else if (!warningDisplayed) {
