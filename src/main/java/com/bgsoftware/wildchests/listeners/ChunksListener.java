@@ -12,6 +12,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.event.world.ChunkUnloadEvent;
+import org.bukkit.event.world.WorldSaveEvent;
 
 public final class ChunksListener implements Listener {
 
@@ -29,6 +30,12 @@ public final class ChunksListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onChunkUnload(ChunkUnloadEvent e) {
         plugin.getDataHandler().saveDatabase(e.getChunk());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onWorldSave(WorldSaveEvent e) {
+        for (Chunk chunk : e.getWorld().getLoadedChunks())
+            plugin.getDataHandler().saveDatabase(chunk);
     }
 
     public static void handleChunkLoad(WildChestsPlugin plugin, Chunk chunk) {
