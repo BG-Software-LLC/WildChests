@@ -58,6 +58,9 @@ INVALID_PLAYER: '&5&lWildChests &7Coludn''t find a player called {0}.'
 INVALID_CHEST: '&5&lWildChests &7Coludn''t find a chest called {0}.'
 INVALID_AMOUNT: '&5&lWildChests &7Please specify a valid number.'
 
+# Called when a player tries to break a chest with a full inventory.
+INVENTORY_FULL: '&5&lWildChests &7You cannot break this chest, your inventory is full.'
+
 # Called when using /chests link command
 INVALID_BLOCK_CHEST: '&5&lWildChests &7Couldn''t find a valid linked chest.'
 LINKED_SUCCEED: '&5&lWildChests &7Successfully linked chest [{0}] to this chest.'

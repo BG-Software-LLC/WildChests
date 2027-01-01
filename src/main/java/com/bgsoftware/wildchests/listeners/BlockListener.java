@@ -108,6 +108,20 @@ public final class BlockListener implements Listener {
         e.getBlock().setType(Material.AIR);
     }
 
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onChestBreakWithFullInventory(BlockBreakEvent e) {
+        if (plugin.getSettings().breakWithFullInventory || e.getPlayer().getGameMode() == GameMode.CREATIVE)
+            return;
+
+        Chest chest = plugin.getChestsManager().getChest(e.getBlock().getLocation());
+
+        if (chest == null || e.getPlayer().getInventory().firstEmpty() != -1)
+            return;
+
+        e.setCancelled(true);
+        Locale.INVENTORY_FULL.send(e.getPlayer());
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onChestExplode(EntityExplodeEvent e) {
         if (e.blockList().isEmpty())
