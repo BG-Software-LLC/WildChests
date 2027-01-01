@@ -1,7 +1,7 @@
 package com.bgsoftware.wildchests;
 
 import com.bgsoftware.common.config.CommentedConfiguration;
-import org.bukkit.ChatColor;
+import com.bgsoftware.wildchests.utils.StringUtils;
 import org.bukkit.command.CommandSender;
 
 import java.io.File;
@@ -109,7 +109,7 @@ public final class Locale {
         }
 
         for (String identifier : localeMap.keySet()) {
-            localeMap.get(identifier).setMessage(ChatColor.translateAlternateColorCodes('&', cfg.getString(identifier, "")));
+            localeMap.get(identifier).setMessage(StringUtils.translateColors(cfg.getString(identifier, "")));
             messagesAmount++;
         }
 
