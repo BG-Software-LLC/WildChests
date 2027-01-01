@@ -19,12 +19,15 @@ import com.bgsoftware.wildchests.objects.chests.WChest;
 import com.bgsoftware.wildchests.objects.chests.WLinkedChest;
 import com.bgsoftware.wildchests.objects.chests.WStorageChest;
 import com.bgsoftware.wildchests.scheduler.Scheduler;
+import com.bgsoftware.wildchests.task.OfflineNotifierTask;
+import com.bgsoftware.wildchests.task.TransactionDetails;
 import com.bgsoftware.wildchests.utils.BlockPosition;
 import com.bgsoftware.wildchests.utils.ItemUtils;
 import com.bgsoftware.wildchests.utils.LocationUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.Inventory;
@@ -37,10 +40,12 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.UUID;
@@ -182,6 +187,27 @@ public final class DataHandler {
         );
     }
 
+    public void saveOfflineTransactions(UUID player, Collection<TransactionDetails> transactions) {
+        List<IDatabaseTransaction> transactionsToExecute = new LinkedList<>();
+
+        transactionsToExecute.add(new DeleteSQLDatabaseTransaction("offline_transactions",
+                Arrays.asList("player"))
+                .bindObject(player.toString())
+        );
+
+        for (TransactionDetails transaction : transactions) {
+            transactionsToExecute.add(new InsertSQLDatabaseTransaction("offline_transactions",
+                    Arrays.asList("player", "item", "amount", "earnings"))
+                    .bindObject(player.toString())
+                    .bindObject(transaction.getItemStack().getType().name())
+                    .bindObject(String.valueOf(transaction.getAmount()))
+                    .bindObject(transaction.getEarnings().toString())
+            );
+        }
+
+        DBSession.execute(transactionsToExecute);
+    }
+
     private void saveRegularChestsInternal(List<Chest> chestList, List<IDatabaseTransaction> transactionsToExecute) {
         List<Chest> regularModifiedChests = chestList.stream()
                 .filter(chest -> chest.getChestType() == ChestType.CHEST)
@@ -244,6 +270,11 @@ public final class DataHandler {
         DBSession.createTable("offline_payment",
                 new Column("uuid", "UUID PRIMARY KEY"),
                 new Column("payment", "TEXT"));
+        DBSession.createTable("offline_transactions",
+                new Column("player", "UUID"),
+                new Column("item", "TEXT"),
+                new Column("amount", "TEXT"),
+                new Column("earnings", "TEXT"));
 
         DBSession.modifyColumnType("chests", "inventories", "LONGTEXT");
         DBSession.modifyColumnType("linked_chests", "inventories", "LONGTEXT");
@@ -257,6 +288,8 @@ public final class DataHandler {
                 .onSuccess(resultSet -> loadResultSet(resultSet, "linked_chests", transactionsToExecute)));
         DBSession.select("storage_units", "", new QueryResult<ResultSet>()
                 .onSuccess(resultSet -> loadResultSet(resultSet, "storage_units", transactionsToExecute)));
+        DBSession.select("offline_transactions", "", new QueryResult<ResultSet>()
+                .onSuccess(this::loadOfflineTransactions));
 
         if (!transactionsToExecute.isEmpty())
             DBSession.execute(transactionsToExecute);
@@ -329,6 +362,17 @@ public final class DataHandler {
 
         if (calledDeleteTransaction)
             transactionsToExecute.add(deleteNullWorldTransaction);
+    }
+
+    private void loadOfflineTransactions(ResultSet resultSet) throws SQLException {
+        while (resultSet.next()) {
+            Material type = Material.getMaterial(resultSet.getString("item"));
+
+            if (type != null) {
+                OfflineNotifierTask.loadTransaction(UUID.fromString(resultSet.getString("player")), type,
+                        Integer.parseInt(resultSet.getString("amount")), new BigDecimal(resultSet.getString("earnings")));
+            }
+        }
     }
 
     private void loadOldDatabase() {
