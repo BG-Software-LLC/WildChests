@@ -93,6 +93,11 @@ public final class NotifierTask {
     }
 
     public static synchronized void addTransaction(UUID player, ItemStack itemStack, int amount, double amountEarned) {
+        if (Bukkit.getPlayer(player) == null) {
+            OfflineNotifierTask.addTransaction(player, itemStack.getType(), amount, BigDecimal.valueOf(amountEarned));
+            return;
+        }
+
         Set<TransactionDetails> transactionDetails;
 
         synchronized (transactions) {
