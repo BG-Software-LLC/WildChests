@@ -1,5 +1,6 @@
 package com.bgsoftware.wildchests.listeners;
 
+import com.bgsoftware.common.reflection.ReflectMethod;
 import com.bgsoftware.wildchests.Locale;
 import com.bgsoftware.wildchests.WildChestsPlugin;
 import com.bgsoftware.wildchests.api.objects.chests.Chest;
@@ -17,7 +18,9 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 
 import javax.annotation.Nullable;
@@ -33,6 +36,7 @@ public final class BlockListener implements Listener {
 
     private static final EntityType WIND_CHARGE_TYPE = lookupEntityType("WIND_CHARGE");
     private static final EntityType BREEZE_WIND_CHARGE_TYPE = lookupEntityType("BREEZE_WIND_CHARGE");
+    private static final ReflectMethod<Object> GET_EXPLOSION_RESULT = new ReflectMethod<>(BlockExplodeEvent.class, "getExplosionResult");
 
     public BlockListener(WildChestsPlugin plugin) {
         this.plugin = plugin;
@@ -117,36 +121,69 @@ public final class BlockListener implements Listener {
         if (entityType == WIND_CHARGE_TYPE || entityType == BREEZE_WIND_CHARGE_TYPE)
             return;
 
-        List<Block> blockList = new LinkedList<>(e.blockList());
-
         Player sourcePlayer = null;
 
         if (e.getEntity() instanceof TNTPrimed && ((TNTPrimed) e.getEntity()).getSource() instanceof Player) {
             sourcePlayer = (Player) ((TNTPrimed) e.getEntity()).getSource();
         }
 
-        for (Block block : blockList) {
+        explodeChests(e.blockList(), sourcePlayer);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onChestExplodeByBlock(BlockExplodeEvent e) {
+        if (GET_EXPLOSION_RESULT.isValid() && GET_EXPLOSION_RESULT.invoke(e).toString().equals("TRIGGER_BLOCK"))
+            return;
+
+        explodeChests(e.blockList(), null);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onChestDestroyByEntity(EntityChangeBlockEvent e) {
+        Block block = e.getBlock();
+
+        if (!ChestUtils.isChest(block.getType()))
+            return;
+
+        Chest chest = plugin.getChestsManager().getChest(block.getLocation());
+
+        if (chest == null)
+            return;
+
+        e.setCancelled(true);
+
+        if (!plugin.getSettings().explosionProof)
+            explodeChest(block, chest, null);
+    }
+
+    private void explodeChests(List<Block> blockList, @Nullable Player sourcePlayer) {
+        for (Block block : new LinkedList<>(blockList)) {
             Chest chest = plugin.getChestsManager().getChest(block.getLocation());
 
             if (chest == null)
                 continue;
 
-            e.blockList().remove(block);
+            blockList.remove(block);
 
-            if (plugin.getSettings().explodeDropChance > 0 && (plugin.getSettings().explodeDropChance == 100 ||
-                    ThreadLocalRandom.current().nextInt(101) <= plugin.getSettings().explodeDropChance)) {
-                ChestData chestData = chest.getData();
-                ItemUtils.dropOrCollect(null, chestData.getItemStack(), false,
-                        chest.getLocation(), false);
-            }
-
-            chest.onBreak(new BlockBreakEvent(block, sourcePlayer));
-
-            plugin.getProviders().notifyChestBreakListeners(sourcePlayer, chest);
-
-            chest.remove();
-            block.setType(Material.AIR);
+            if (!plugin.getSettings().explosionProof)
+                explodeChest(block, chest, sourcePlayer);
         }
+    }
+
+    private void explodeChest(Block block, Chest chest, @Nullable Player sourcePlayer) {
+        if (plugin.getSettings().explodeDropChance > 0 && (plugin.getSettings().explodeDropChance == 100 ||
+                ThreadLocalRandom.current().nextInt(101) <= plugin.getSettings().explodeDropChance)) {
+            ChestData chestData = chest.getData();
+            ItemUtils.dropOrCollect(null, chestData.getItemStack(), false,
+                    chest.getLocation(), false);
+        }
+
+        chest.onBreak(new BlockBreakEvent(block, sourcePlayer));
+
+        plugin.getProviders().notifyChestBreakListeners(sourcePlayer, chest);
+
+        chest.remove();
+        block.setType(Material.AIR);
     }
 
     @Nullable
