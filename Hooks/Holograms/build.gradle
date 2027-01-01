@@ -1,0 +1,22 @@
+group 'Hooks:Holograms'
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(17))
+    }
+}
+
+repositories {
+    maven { url 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    compileOnly 'dev.folia:folia-api:1.20.1-R0.1-SNAPSHOT'
+    compileOnly project(":API")
+    compileOnly project(":")
+}
+
+if (project.hasProperty('hook.compile_holograms') &&
+        !Boolean.valueOf(project.findProperty("hook.compile_holograms").toString())) {
+    project.tasks.all { task -> task.enabled = false }
+}

@@ -115,6 +115,10 @@ max-stacks-on-drop: -1
 # blacklist: A list of items that won't be picked up by the chests (only works for auto-suction for now)
 # whitelist: A list of items that will be picked up by the chests (only works for auto-suction for now)
 # particles: A list of particles that will be shown to the chest.
+# hologram.lines: Lines of text that will be shown above the chest. Requires 1.19.4 or above. (LIST)
+#      Placeholders: {player-name}, {chest-name}, {display-name}, {world}, {x}, {y}, {z}, {multiplier}, {pages}
+#      Placeholders for storage units: {item}, {amount}, {max-amount}
+# hologram.height: The height of the hologram above the chest. (DOUBLE)
 
 chests:
   linked_chest:

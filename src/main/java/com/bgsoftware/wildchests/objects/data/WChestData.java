@@ -43,6 +43,8 @@ public final class WChestData implements ChestData {
     private boolean autoSuctionChunk;
     private KeySet blacklisted, whitelisted;
     private List<String> particles;
+    private List<String> hologram;
+    private double hologramHeight;
 
     //Storage Units only!
     private BigInteger maxAmount;
@@ -66,6 +68,8 @@ public final class WChestData implements ChestData {
         this.blacklisted = new KeySet();
         this.whitelisted = new KeySet();
         this.particles = Collections.emptyList();
+        this.hologram = Collections.emptyList();
+        this.hologramHeight = 0;
     }
 
     @Override
@@ -205,6 +209,14 @@ public final class WChestData implements ChestData {
         return particles;
     }
 
+    public List<String> getHologram() {
+        return hologram;
+    }
+
+    public double getHologramHeight() {
+        return hologramHeight;
+    }
+
     @Override
     public void setDefaultSize(int size) {
         this.defaultSize = size;
@@ -304,6 +316,11 @@ public final class WChestData implements ChestData {
         this.particles = Collections.unmodifiableList(particles);
     }
 
+    public void setHologram(List<String> hologram, double hologramHeight) {
+        this.hologram = Collections.unmodifiableList(hologram);
+        this.hologramHeight = hologramHeight;
+    }
+
     @Override
     public String toString() {
         return "ChestData{" +
@@ -332,6 +349,8 @@ public final class WChestData implements ChestData {
         this.blacklisted = chestData.blacklisted;
         this.whitelisted = chestData.whitelisted;
         this.particles = chestData.particles;
+        this.hologram = chestData.hologram;
+        this.hologramHeight = chestData.hologramHeight;
         this.maxAmount = chestData.maxAmount;
     }
 
