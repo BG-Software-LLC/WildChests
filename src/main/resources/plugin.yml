@@ -27,12 +27,15 @@ permissions:
     description: Gives access to all the commands
     default: op
     children:
+      wildchests.break.others: true
       wildchests.give: true
       wildchests.info: true
       wildchests.link: true
       wildchests.reload: true
       wildchests.save: true
       wildchests.settings: true
+  wildchests.break.others:
+    description: Gives access to break chests of other players when owner-only-break is enabled.
   wildchests.give:
     description: Gives access to give chests to other players.
   wildchests.info:

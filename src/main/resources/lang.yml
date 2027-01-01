@@ -71,6 +71,9 @@ MONEY_EARNED_OFFLINE: '&5&lWildChests &7You received a total of ${0} while you w
 # Called when running a chests command without permission.
 NO_PERMISSION: '&fUnknown command. Type "/help" for help.'
 
+# Called when a player tries to break a chest of another player.
+NOT_CHEST_OWNER: '&5&lWildChests &7This chest belongs to {0}.'
+
 # Called when a player successfully reloaded all configuration files.
 RELOAD_SUCCESS: '&5&lWildChests &7Successfully reloaded the configuration files.'
 

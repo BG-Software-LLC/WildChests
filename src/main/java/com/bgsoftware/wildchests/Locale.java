@@ -41,6 +41,7 @@ public final class Locale {
     public static Locale CHEST_PLACED = new Locale("CHEST_PLACED");
     public static Locale AUTO_SAVE = new Locale("AUTO_SAVE");
     public static Locale INVALID_BLOCK_CHEST = new Locale("INVALID_BLOCK_CHEST");
+    public static Locale NOT_CHEST_OWNER = new Locale("NOT_CHEST_OWNER");
     public static Locale NOT_LINKED_CHEST = new Locale("NOT_LINKED_CHEST");
     public static Locale SELECT_ANOTHER_CHEST = new Locale("SELECT_ANOTHER_CHEST");
     public static Locale LINKED_SUCCEED = new Locale("LINKED_SUCCEED");
