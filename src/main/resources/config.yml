@@ -48,6 +48,10 @@ sell-format: false
 # Set a chance of it to get dropped between 0 and 100.
 explode-drop-chance: 100
 
+# When enabled, chests cannot be destroyed by explosions and withers.
+# When disabled, destroyed chests are dropped as items.
+explosion-proof: false
+
 # Choose which prices plugin to check for prices:
 # Auto, CMI, EconomyShopGUI, Essentials, ExcellentShop, GUIShop, newtShop, NextGens, QuantumShop, ShopGUIPlus, zShop
 prices-provider: 'WildChests'

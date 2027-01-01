@@ -49,6 +49,7 @@ public final class SettingsHandler {
     public final String pricesProvider;
     public final StackerProviderType stackerProvider;
     public final int explodeDropChance;
+    public final boolean explosionProof;
     public final boolean invalidWorldDelete;
     public final boolean wildStackerHook;
     public final int maximumPickupDelay;
@@ -88,6 +89,7 @@ public final class SettingsHandler {
         sellCommand = cfg.getString("sell-command", "");
         sellFormat = cfg.getBoolean("sell-format", false);
         explodeDropChance = cfg.getInt("explode-drop-chance", 100);
+        explosionProof = cfg.getBoolean("explosion-proof", false);
         pricesProvider = cfg.getString("prices-provider");
         stackerProvider = StackerProviderType.fromName(cfg.getString("stacker-provider")).orElse(StackerProviderType.AUTO);
         invalidWorldDelete = cfg.getBoolean("database.invalid-world-delete", false);
