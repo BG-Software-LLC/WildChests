@@ -1,7 +1,7 @@
 package com.bgsoftware.wildchests.objects.data;
 
-import org.bukkit.ChatColor;
 import com.bgsoftware.wildchests.api.objects.data.InventoryData;
+import com.bgsoftware.wildchests.utils.StringUtils;
 
 public class WInventoryData implements InventoryData {
 
@@ -9,7 +9,7 @@ public class WInventoryData implements InventoryData {
     private double price;
 
     public WInventoryData(String title, double price){
-        this.title = ChatColor.translateAlternateColorCodes('&', title);
+        this.title = StringUtils.translateColors(title);
         this.price = price;
     }
 

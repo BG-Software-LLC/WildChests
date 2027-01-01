@@ -11,7 +11,7 @@ import com.bgsoftware.wildchests.hooks.StackerProviderType;
 import com.bgsoftware.wildchests.key.KeySet;
 import com.bgsoftware.wildchests.objects.data.WChestData;
 import com.bgsoftware.wildchests.objects.data.WInventoryData;
-import org.bukkit.ChatColor;
+import com.bgsoftware.wildchests.utils.StringUtils;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
@@ -175,14 +175,14 @@ public final class SettingsHandler {
         ItemMeta itemMeta = itemStack.getItemMeta();
 
         if (section.contains("item.name")) {
-            itemMeta.setDisplayName(ChatColor.translateAlternateColorCodes('&', section.getString("item.name")));
+            itemMeta.setDisplayName(StringUtils.translateColors(section.getString("item.name")));
         }
 
         if (section.contains("item.lore")) {
             List<String> lore = new LinkedList<>();
 
             for (String line : section.getStringList("item.lore"))
-                lore.add(ChatColor.translateAlternateColorCodes('&', line));
+                lore.add(StringUtils.translateColors(line));
 
             itemMeta.setLore(lore);
         }
@@ -203,7 +203,7 @@ public final class SettingsHandler {
         }
 
         if (section.contains("title")) {
-            chestData.setDefaultTitle(ChatColor.translateAlternateColorCodes('&', section.getString("title")));
+            chestData.setDefaultTitle(StringUtils.translateColors(section.getString("title")));
         }
 
         if (section.getBoolean("sell-mode", false)) {

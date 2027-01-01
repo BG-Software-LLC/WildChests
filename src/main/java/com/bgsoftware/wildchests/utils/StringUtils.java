@@ -1,6 +1,7 @@
 package com.bgsoftware.wildchests.utils;
 
 import com.bgsoftware.wildchests.Locale;
+import org.bukkit.ChatColor;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -46,6 +47,13 @@ public final class StringUtils {
         }
 
         return String.join(" ", formattedWords);
+    }
+
+    public static String translateColors(String message) {
+        String hexMessage = message.replaceAll(
+                "&#(\\p{XDigit})(\\p{XDigit})(\\p{XDigit})(\\p{XDigit})(\\p{XDigit})(\\p{XDigit})",
+                "&x&$1&$2&$3&$4&$5&$6");
+        return ChatColor.translateAlternateColorCodes('&', hexMessage);
     }
 
 }
