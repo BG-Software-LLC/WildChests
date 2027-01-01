@@ -28,6 +28,7 @@ public final class Locale {
     public static Locale INVALID_PLAYER = new Locale("INVALID_PLAYER");
     public static Locale INVALID_CHEST = new Locale("INVALID_CHEST");
     public static Locale INVALID_AMOUNT = new Locale("INVALID_AMOUNT");
+    public static Locale INVENTORY_FULL = new Locale("INVENTORY_FULL");
     public static Locale CHEST_GIVE_PLAYER = new Locale("CHEST_GIVE_PLAYER");
     public static Locale CHEST_RECIEVE = new Locale("CHEST_RECIEVE");
     public static Locale CHEST_INFO_HEADER = new Locale("CHEST_INFO_HEADER");
