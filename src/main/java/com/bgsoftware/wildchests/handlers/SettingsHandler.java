@@ -44,6 +44,7 @@ public final class SettingsHandler {
     public final long notifyInterval;
     public final boolean detailedNotifier;
     public final boolean confirmGUI;
+    public final boolean ownerOnlyBreak;
     public final String sellCommand;
     public final boolean sellFormat;
     public final String pricesProvider;
@@ -85,6 +86,7 @@ public final class SettingsHandler {
         notifyInterval = cfg.getLong("notifier-interval", 12000);
         detailedNotifier = cfg.getBoolean("detailed-notifier", true);
         confirmGUI = cfg.getBoolean("confirm-gui", false);
+        ownerOnlyBreak = cfg.getBoolean("owner-only-break", false);
         sellCommand = cfg.getString("sell-command", "");
         sellFormat = cfg.getBoolean("sell-format", false);
         explodeDropChance = cfg.getInt("explode-drop-chance", 100);

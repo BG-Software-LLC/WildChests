@@ -35,6 +35,10 @@ detailed-notifier: true
 # When enabled, a gui will be popped to confirm chest expand purchase. Otherwise, it will be done in chat.
 confirm-gui: false
 
+# When enabled, only the player that placed the chest can break it.
+# Players with the wildchests.break.others permission can break all chests.
+owner-only-break: false
+
 # Specify a command to be executed when a sell is running.
 # {player-name} - use as the player's name
 # {price} - use as the price of item

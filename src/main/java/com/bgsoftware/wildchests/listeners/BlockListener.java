@@ -6,6 +6,7 @@ import com.bgsoftware.wildchests.api.objects.chests.Chest;
 import com.bgsoftware.wildchests.api.objects.data.ChestData;
 import com.bgsoftware.wildchests.utils.ChestUtils;
 import com.bgsoftware.wildchests.utils.ItemUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -83,6 +84,20 @@ public final class BlockListener implements Listener {
         //chest.onPlace(e);
 
         Locale.CHEST_PLACED.send(e.getPlayer(), chestData.getName(), e.getItemInHand().getItemMeta().getDisplayName());
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onChestBreakByOthers(BlockBreakEvent e) {
+        if (!plugin.getSettings().ownerOnlyBreak || e.getPlayer().hasPermission("wildchests.break.others"))
+            return;
+
+        Chest chest = plugin.getChestsManager().getChest(e.getBlock().getLocation());
+
+        if (chest == null || chest.getPlacer().equals(e.getPlayer().getUniqueId()))
+            return;
+
+        e.setCancelled(true);
+        Locale.NOT_CHEST_OWNER.send(e.getPlayer(), String.valueOf(Bukkit.getOfflinePlayer(chest.getPlacer()).getName()));
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
