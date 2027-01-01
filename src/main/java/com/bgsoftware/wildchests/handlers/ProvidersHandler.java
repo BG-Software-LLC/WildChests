@@ -265,6 +265,18 @@ public final class ProvidersHandler implements ProvidersManager {
 
         if (Bukkit.getPluginManager().isPluginEnabled("CoreProtect"))
             registerHook("CoreProtectHook");
+
+        if (isTextDisplaySupported())
+            registerHook("HologramsHook");
+    }
+
+    private static boolean isTextDisplaySupported() {
+        try {
+            Class.forName("org.bukkit.entity.TextDisplay");
+            return true;
+        } catch (ClassNotFoundException error) {
+            return false;
+        }
     }
 
     private void registerHook(String className) {

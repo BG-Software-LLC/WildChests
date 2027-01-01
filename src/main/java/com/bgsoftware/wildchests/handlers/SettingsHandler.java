@@ -189,7 +189,7 @@ public final class SettingsHandler {
 
         itemStack.setItemMeta(itemMeta);
 
-        ChestData chestData = new WChestData(chestName, plugin.getNMSAdapter().setChestType(itemStack, chestType), chestType);
+        WChestData chestData = new WChestData(chestName, plugin.getNMSAdapter().setChestType(itemStack, chestType), chestType);
 
         if (section.contains("size")) {
             int rows = section.getInt("size");
@@ -270,6 +270,10 @@ public final class SettingsHandler {
 
         if (section.contains("particles")) {
             chestData.setParticles(section.getStringList("particles"));
+        }
+
+        if (section.contains("hologram")) {
+            chestData.setHologram(section.getStringList("hologram.lines"), section.getDouble("hologram.height", 0.25));
         }
 
         return chestData;
